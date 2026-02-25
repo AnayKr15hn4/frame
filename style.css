@@ -30,15 +30,15 @@
   --border: rgba(255, 255, 255, 0.06);
   --border-hover: rgba(255, 255, 255, 0.12);
 
-  /* Typography */
+  /* Typography - Fluid scaling */
   --font-heading: "Outfit", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  /* Spacing */
-  --section-pad: clamp(5rem, 12vh, 8rem);
+  /* Spacing - Fluid scaling */
+  --section-pad: clamp(4rem, 10vh, 8rem);
   --container-max: 1200px;
-  --container-pad: clamp(1.25rem, 4vw, 2rem);
+  --container-pad: clamp(1rem, 5vw, 2.50rem);
 
   /* Radii */
   --radius-sm: 0.75rem;
@@ -325,17 +325,17 @@ a:hover {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-title {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2.5rem, 8vw, 6rem);
   font-weight: 900;
   color: var(--text-primary);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-title-line {
@@ -355,10 +355,10 @@ a:hover {
 }
 
 .hero-subtitle {
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-size: clamp(1rem, 2vw, 1.1rem);
   color: var(--text-secondary);
   max-width: 550px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 1.5rem;
   line-height: 1.8;
 }
 
@@ -444,16 +444,15 @@ a:hover {
 /* ─── Scroll Indicator ─── */
 .scroll-indicator {
   position: absolute;
-  bottom: 3rem;
+  bottom: clamp(1rem, 4vh, 3rem);
   left: 50%;
-  right: auto;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -461,7 +460,7 @@ a:hover {
 
 .scroll-line {
   width: 1px;
-  height: 40px;
+  height: clamp(20px, 5vh, 40px);
   background: linear-gradient(to bottom, var(--accent), transparent);
   animation: scroll-pulse 2s ease-in-out infinite;
 }
@@ -635,7 +634,7 @@ a:hover {
   left: 50%;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .journey-connector {
     left: 2rem;
   }
@@ -645,18 +644,22 @@ a:hover {
   .journey-step-content {
     width: calc(100% - 4rem);
     margin-left: 4rem;
+    padding: 1.5rem;
   }
   .journey-step:nth-child(even) {
     justify-content: flex-start;
   }
   .journey-step::before {
-    left: 2.5rem !important;
+    left: 2rem !important;
     right: auto !important;
-    width: 1.5rem;
+    width: 2rem;
   }
   .journey-step-num {
     left: -2.5rem !important;
     right: auto !important;
+  }
+  .journey-steps {
+    gap: 2.5rem;
   }
 }
 
@@ -1220,53 +1223,46 @@ a:hover {
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-/* ─── Responsive ─── */
+/* ─── Responsive Adjustments ─── */
 @media (max-width: 768px) {
-  .nav-links {
-    display: none;
-  }
-
-  .nav-cta {
-    font-size: 0.78rem;
-    padding: 0.5rem 1rem;
+  .section-title {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 
   .hero-title {
-    font-size: clamp(2.2rem, 10vw, 3.5rem);
+    font-size: clamp(2.2rem, 11vw, 4rem);
+    margin-bottom: 1.25rem;
   }
 
   .hero-subtitle {
     font-size: 0.95rem;
+    margin-bottom: 1.5rem;
   }
 
-  .journey-step {
-    flex-direction: column;
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .phase-cards,
+  .doctrine-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .journey-step-marker {
-    flex-direction: row;
-    width: auto;
+  .footer-main .footer-brand {
+    font-size: 3rem;
   }
+}
 
-  .journey-connector {
+@media (max-width: 1024px) {
+  .nav-links {
     display: none;
   }
-
-  .phase-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .doctrine-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tools-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-title {
-    font-size: clamp(1.6rem, 6vw, 2.5rem);
+  .navbar {
+    width: calc(100% - 2rem);
+    padding: 0.6rem 1.25rem;
   }
 }
 
@@ -1280,5 +1276,14 @@ a:hover {
   .hero-actions .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .protocol-code {
+    font-size: 0.75rem;
+    padding: 1.25rem;
   }
 }
